@@ -1,10 +1,37 @@
 const API_URL = 'http://localhost:3000/api';
+const token = localStorage.getItem('adminToken');
+
+if (!token) {
+    window.location.replace('index.html');
+}
 
 let categorias = [];
 let produtos = [];
 let clientes = [];
 
+function logout() {
+    localStorage.removeItem('adminToken');
+    window.location.replace('index.html');
+}
+
+async function fetchAdmin(url, options = {}) {
+    const headers = {
+        ...(options.headers || {}),
+        Authorization: `Bearer ${token}`,
+    };
+
+    const res = await fetch(url, { ...options, headers });
+
+    if (res.status === 401) {
+        logout();
+        throw new Error('Sessão expirada.');
+    }
+
+    return res;
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
+    if (!token) return;
     await carregarCategorias();
     await carregarProdutos();
     await carregarClientes();
@@ -96,7 +123,7 @@ document.getElementById('form-categoria').addEventListener('submit', async (e) =
     const method = id ? 'PUT' : 'POST';
 
     try {
-        const res = await fetch(url, {
+        const res = await fetchAdmin(url, {
             method,
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ nome }),
@@ -140,7 +167,7 @@ async function excluirCategoria(id) {
     if (!confirm('Tem certeza que deseja excluir esta categoria?')) return;
 
     try {
-        const res = await fetch(`${API_URL}/categorias/${id}`, { method: 'DELETE' });
+        const res = await fetchAdmin(`${API_URL}/categorias/${id}`, { method: 'DELETE' });
         const data = await res.json();
 
         if (!res.ok) {
@@ -202,7 +229,7 @@ document.getElementById('form-produto').addEventListener('submit', async (e) => 
     const method = id ? 'PUT' : 'POST';
 
     try {
-        const res = await fetch(url, {
+        const res = await fetchAdmin(url, {
             method,
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
@@ -248,7 +275,7 @@ async function excluirProduto(id) {
     if (!confirm('Tem certeza que deseja excluir este instrumento?')) return;
 
     try {
-        const res = await fetch(`${API_URL}/produtos/${id}`, { method: 'DELETE' });
+        const res = await fetchAdmin(`${API_URL}/produtos/${id}`, { method: 'DELETE' });
         const data = await res.json();
 
         if (!res.ok) {
@@ -266,7 +293,7 @@ async function excluirProduto(id) {
 // ================= CLIENTES =================
 async function carregarClientes() {
     try {
-        const res = await fetch(`${API_URL}/clientes`);
+        const res = await fetchAdmin(`${API_URL}/clientes`);
         if (!res.ok) throw new Error(`Erro HTTP ${res.status}`);
         clientes = await res.json();
 
@@ -308,7 +335,7 @@ document.getElementById('form-cliente').addEventListener('submit', async (e) => 
     const method = id ? 'PUT' : 'POST';
 
     try {
-        const res = await fetch(url, {
+        const res = await fetchAdmin(url, {
             method,
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
@@ -353,7 +380,7 @@ async function excluirCliente(id) {
     if (!confirm('Tem certeza que deseja excluir este cliente?')) return;
 
     try {
-        const res = await fetch(`${API_URL}/clientes/${id}`, { method: 'DELETE' });
+        const res = await fetchAdmin(`${API_URL}/clientes/${id}`, { method: 'DELETE' });
         const data = await res.json();
 
         if (!res.ok) {

@@ -104,4 +104,27 @@ module.exports = {
             return res.status(500).json({ erro: 'Erro ao deletar produto.' });
         }
     },
+
+    async comprar(req, res) {
+        const quantidade = parseInt(req.body.quantidade, 10);
+        if (!quantidade || quantidade <= 0) {
+            return res.status(400).json({ erro: 'Informe uma quantidade válida para compra.' });
+        }
+
+        try {
+            const produto = await Produto.findByPk(req.params.id);
+            if (!produto) {
+                return res.status(404).json({ erro: 'Produto não encontrado.' });
+            }
+
+            if (produto.estoque < quantidade) {
+                return res.status(400).json({ erro: `Estoque insuficiente para ${produto.nome}.` });
+            }
+
+            await produto.update({ estoque: produto.estoque - quantidade });
+            return res.status(200).json(produto);
+        } catch (err) {
+            return res.status(500).json({ erro: 'Erro ao processar compra.' });
+        }
+    },
 };

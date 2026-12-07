@@ -1,12 +1,15 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const bcrypt = require('bcryptjs');
 const sequelize = require('./src/config/database');
 
+const Usuario = require('./src/models/Usuario');
 const Categoria = require('./src/models/Categoria');
 const Produto = require('./src/models/Produto');
 const Cliente = require('./src/models/Cliente');
 
+const authRoutes = require('./src/routes/authRoutes');
 const categoriaRoutes = require('./src/routes/categoriaRoutes');
 const produtoRoutes = require('./src/routes/produtoRoutes');
 const clienteRoutes = require('./src/routes/clienteRoutes');
@@ -18,6 +21,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'site')));
 
+app.use('/api', authRoutes);
 app.use('/api', categoriaRoutes);
 app.use('/api', produtoRoutes);
 app.use('/api', clienteRoutes);
@@ -27,6 +31,17 @@ app.get('/api', (req, res) => {
 });
 
 async function seedInicial() {
+    const adminExistente = await Usuario.findOne({ where: { email: 'admin@musicstore.com' } });
+    if (!adminExistente) {
+        const senhaHash = await bcrypt.hash('admin123', 10);
+        await Usuario.create({
+            nome: 'Administrador',
+            email: 'admin@musicstore.com',
+            senha: senhaHash,
+        });
+        console.log('Admin padrão criado: admin@musicstore.com / admin123');
+    }
+
     const totalCategorias = await Categoria.count();
     if (totalCategorias > 0) return;
 

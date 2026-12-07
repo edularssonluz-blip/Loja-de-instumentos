@@ -292,16 +292,10 @@ async function finalizarCompra() {
 
             valorTotal += prod.preco * item.quantidade;
 
-            const res = await fetch(`${API_URL}/produtos/${prod.id}`, {
-                method: 'PUT',
+            const res = await fetch(`${API_URL}/produtos/${prod.id}/comprar`, {
+                method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    nome: prod.nome,
-                    marca: prod.marca,
-                    preco: prod.preco,
-                    estoque: prod.estoque - item.quantidade,
-                    categoria_id: prod.categoria_id,
-                }),
+                body: JSON.stringify({ quantidade: item.quantidade }),
             });
 
             if (!res.ok) {

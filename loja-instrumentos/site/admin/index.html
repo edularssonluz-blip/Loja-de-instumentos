@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin | MusicStore</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="login-page">
+    <div class="login-card">
+        <h1 class="login-title">🎸 MusicStore Admin</h1>
+        <p class="login-subtitle">Acesso restrito para gerenciamento da loja</p>
+
+        <form id="form-login">
+            <div class="field-group">
+                <label for="email">E-mail Administrativo</label>
+                <input type="email" id="email" placeholder="admin@musicstore.com" required>
+            </div>
+
+            <div class="field-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" placeholder="Digite sua senha" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Entrar no Painel</button>
+            <p id="msg-login" class="feedback-msg" aria-live="polite"></p>
+        </form>
+
+        <div class="login-hint">
+            Credencial padrão: <strong>admin@musicstore.com</strong> / <strong>admin123</strong>
+        </div>
+
+        <a href="../index.html" class="login-back">← Voltar para a Loja (Área do Cliente)</a>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>
