@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin | MusicStore</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">🎸 MusicStore Admin</div>
+            <a id="menu-produtos" class="menu-item active" onclick="showPanel('produtos')">Instrumentos</a>
+            <a id="menu-categorias" class="menu-item" onclick="showPanel('categorias')">Categorias</a>
+            <a id="menu-clientes" class="menu-item" onclick="showPanel('clientes')">Clientes</a>
+            <hr class="sidebar-divider">
+            <a href="../index.html">← Voltar para a Loja</a>
+        </aside>
+
+        <main class="admin-content">
+            <!-- Painel: Instrumentos (Produtos) -->
+            <section id="panel-produtos" class="panel active">
+                <h2>Gerenciar Instrumentos</h2>
+
+                <div class="form-crud">
+                    <h3 id="titulo-form-produto">Novo Instrumento</h3>
+                    <form id="form-produto" class="form-grid">
+                        <input type="hidden" id="produto-id">
+                        <input type="text" id="produto-nome" placeholder="Nome (ex: Violão C40)" required>
+                        <input type="text" id="produto-marca" placeholder="Marca (ex: Yamaha)" required>
+                        <input type="number" step="0.01" min="0" id="produto-preco" placeholder="Preço (R$)" required>
+                        <input type="number" min="0" id="produto-estoque" placeholder="Estoque" required>
+                        <select id="produto-categoria" required>
+                            <option value="">Selecione a Categoria</option>
+                        </select>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                            <button type="button" id="btn-cancelar-produto" class="btn btn-secondary" style="display:none;">Cancelar</button>
+                        </div>
+                    </form>
+                    <p id="msg-produto" class="feedback-msg" aria-live="polite"></p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Marca</th>
+                                <th>Categoria</th>
+                                <th>Preço</th>
+                                <th>Estoque</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-produtos"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Painel: Categorias -->
+            <section id="panel-categorias" class="panel">
+                <h2>Gerenciar Categorias</h2>
+
+                <div class="form-crud">
+                    <h3 id="titulo-form-categoria">Nova Categoria</h3>
+                    <form id="form-categoria" class="form-grid">
+                        <input type="hidden" id="categoria-id">
+                        <input type="text" id="categoria-nome" placeholder="Nome da categoria" required>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                            <button type="button" id="btn-cancelar-categoria" class="btn btn-secondary" style="display:none;">Cancelar</button>
+                        </div>
+                    </form>
+                    <p id="msg-categoria" class="feedback-msg" aria-live="polite"></p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-categorias"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Painel: Clientes -->
+            <section id="panel-clientes" class="panel">
+                <h2>Gerenciar Clientes</h2>
+
+                <div class="form-crud">
+                    <h3 id="titulo-form-cliente">Novo Cliente</h3>
+                    <form id="form-cliente" class="form-grid">
+                        <input type="hidden" id="cliente-id">
+                        <input type="text" id="cliente-nome" placeholder="Nome" required>
+                        <input type="email" id="cliente-email" placeholder="E-mail" required>
+                        <input type="text" id="cliente-telefone" placeholder="Telefone">
+                        <select id="cliente-categoria" required>
+                            <option value="">Interesse (Categoria)</option>
+                        </select>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                            <button type="button" id="btn-cancelar-cliente" class="btn btn-secondary" style="display:none;">Cancelar</button>
+                        </div>
+                    </form>
+                    <p id="msg-cliente" class="feedback-msg" aria-live="polite"></p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Telefone</th>
+                                <th>Interesse</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-clientes"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
